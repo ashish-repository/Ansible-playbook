@@ -1,0 +1,19 @@
+---
+- name: Install git all server
+  host: all
+  become: yes
+
+  tsak:
+   - name: install git on debian
+     apt:
+       update_cache: yes
+       name: git
+       state: present
+     when: ansible_os_family == 'Debian'
+
+   - name: install git on RHEL/CentOS
+     yum:
+        update_cache: yes
+        name: git
+        state: present
+     when: ansible_os_family == 'RedHat'
